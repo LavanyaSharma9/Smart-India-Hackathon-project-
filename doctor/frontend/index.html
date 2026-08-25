@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Mrs. Doctor </title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        <div class="logo-text">Medi<span>Kiosk</span></div>
+    </div>
+
+    <div class="header-right">
+        <div class="secure-pill">● Secure Session</div>
+        <div class="language-pill" id="headerLanguage">English</div>
+    </div>
+
+</header>
+
+
+<main class="app">
+
+    <!-- PROGRESS -->
+
+    <div class="progress-wrapper">
+
+        <div class="progress-top">
+            <span id="stepLabel">Welcome</span>
+            <span id="stepCount">Step 1 of 6</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+    </div>
+
+
+    <!-- SCREEN 1 -->
+
+    <section class="screen active" id="screen1">
+
+        <div class="welcome">
+
+            <div class="hero-card">
+
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    SMART PATIENT INTAKE
+                </div>
+
+                <h1>
+                    Healthcare that
+                    <span>listens.</span>
+                </h1>
+
+                <p>
+                    Welcome to MediKiosk. Tell us how you're feeling,
+                    in your own language. Our intelligent assistant
+                    will help prepare your medical history before
+                    you meet your doctor.
+                </p>
+
+                <div class="hero-features">
+                    <div class="feature">🎙 Voice enabled</div>
+                    <div class="feature">🌐 Multilingual</div>
+                    <div class="feature">🔒 Privacy focused</div>
+                    <div class="feature">✦ AI assisted</div>
+                </div>
+
+            </div>
+
+
+            <div class="start-area">
+
+                <h2>Let's get started</h2>
+
+                <p>
+                    This usually takes about 5–7 minutes.
+                    You can speak, type, or upload your
+                    existing medical documents.
+                </p>
+
+                <button class="primary-btn" onclick="goTo(2)">
+                    Start my health check →
+                </button>
+
+                <div class="micro-copy">
+                    Your information is handled securely.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 2 -->
+
+    <section class="screen" id="screen2">
+
+        <div class="center-card">
+
+            <div class="screen-title">
+
+                <div class="eyebrow">Step 2 · Language</div>
+
+                <h2>How would you like to communicate?</h2>
+
+                <p>
+                    Choose the language you're most comfortable speaking.
+                </p>
+
+            </div>
+
+
+            <div class="languages">
+
+                <div class="language-card selected"
+                     onclick="selectLanguage(this,'English')">
+                    <div class="native">English</div>
+                    <small>English</small>
+                </div>
+
+                <div class="language-card"
+                     onclick="selectLanguage(this,'हिन्दी')">
+                    <div class="native">हिन्दी</div>
+                    <small>Hindi</small>
+                </div>
+
+                <div class="language-card"
+                     onclick="selectLanguage(this,'ਪੰਜਾਬੀ')">
+                    <div class="native">ਪੰਜਾਬੀ</div>
+                    <small>Punjabi</small>
+                </div>
+
+                <div class="language-card"
+                     onclick="selectLanguage(this,'বাংলা')">
+                    <div class="native">বাংলা</div>
+                    <small>Bengali</small>
+                </div>
+
+                <div class="language-card"
+                     onclick="selectLanguage(this,'मराठी')">
+                    <div class="native">मराठी</div>
+                    <small>Marathi</small>
+                </div>
+
+                <div class="language-card"
+                     onclick="selectLanguage(this,'தமிழ்')">
+                    <div class="native">தமிழ்</div>
+                    <small>Tamil</small>
+                </div>
+
+            </div>
+
+
+            <div class="bottom-actions">
+
+                <button class="secondary-btn" onclick="goTo(1)">
+                    ← Back
+                </button>
+
+                <button class="primary-btn" onclick="goTo(3)">
+                    Continue →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 3 -->
+
+    <section class="screen" id="screen3">
+
+        <div class="center-card">
+
+            <div class="screen-title">
+
+                <div class="eyebrow">Step 3 · Consent</div>
+
+                <h2>Your privacy matters</h2>
+
+                <p>
+                    Please review how MediKiosk will use the information you provide.
+                </p>
+
+            </div>
+
+
+            <div class="consent-box">
+
+                <h3>What will happen?</h3>
+
+                <ul>
+                    <li>
+                        We'll ask questions about your current symptoms
+                        and health history.
+                    </li>
+
+                    <li>
+                        You may answer using your voice or by typing.
+                    </li>
+
+                    <li>
+                        You can upload relevant medical reports or prescriptions.
+                    </li>
+
+                    <li>
+                        A structured summary will be prepared for your healthcare professional.
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <label class="checkbox-row">
+
+                <input type="checkbox" id="consent">
+
+                <span>
+                    I understand and consent to providing this information
+                    for my healthcare consultation.
+                </span>
+
+            </label>
+
+
+            <div class="bottom-actions">
+
+                <button class="secondary-btn" onclick="goTo(2)">
+                    ← Back
+                </button>
+
+                <button class="primary-btn" onclick="checkConsent()">
+                    I agree & continue →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 4 -->
+
+    <section class="screen" id="screen4">
+
+        <div class="interview-layout">
+
+            <div class="question-card">
+
+                <div class="question-number">
+                    Question 1 of 5
+                </div>
+
+                <h2>
+                    What brings you to the hospital today?
+                </h2>
+
+                <p>
+                    Tell me in your own words. Take your time.
+                </p>
+
+                <button class="voice-button" id="voiceButton"
+                        onclick="toggleRecording()">
+                    🎙
+                </button>
+
+                <div class="voice-status" id="voiceStatus">
+                    Tap the microphone to speak
+                </div>
+
+            </div>
+
+
+            <aside class="side-card">
+
+                <h3>AI Health Assistant</h3>
+
+                <div class="assistant-status">
+
+                    <div class="ai-orb"></div>
+
+                    <div class="status-text">
+                        <strong>Ready to listen</strong>
+                        <span>Secure voice session</span>
+                    </div>
+
+                </div>
+
+
+                <h3>Your journey</h3>
+
+                <div class="process-step done">
+                    <span class="step-dot"></span>
+                    Language selected
+                </div>
+
+                <div class="process-step done">
+                    <span class="step-dot"></span>
+                    Consent completed
+                </div>
+
+                <div class="process-step">
+                    <span class="step-dot"></span>
+                    Health conversation
+                </div>
+
+                <div class="process-step">
+                    <span class="step-dot"></span>
+                    Documents
+                </div>
+
+                <div class="process-step">
+                    <span class="step-dot"></span>
+                    Summary
+                </div>
+
+            </aside>
+
+        </div>
+
+        <div class="bottom-actions" style="margin-top:20px;">
+
+            <button class="secondary-btn" onclick="goTo(3)">
+                ← Back
+            </button>
+
+            <button class="primary-btn" onclick="goTo(5)">
+                Continue →
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SCREEN 5 -->
+
+    <section class="screen" id="screen5">
+
+        <div class="center-card">
+
+            <div class="screen-title">
+
+                <div class="eyebrow">Step 5 · Medical Documents</div>
+
+                <h2>Do you have any reports?</h2>
+
+                <p>
+                    Upload prescriptions, lab reports, scans, or previous medical records.
+                </p>
+
+            </div>
+
+
+            <label class="upload-zone" for="fileInput">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Drop your documents here</h3>
+
+                <p>
+                    or tap to browse files · PDF, JPG, PNG
+                </p>
+
+                <input
+                    id="fileInput"
+                    type="file"
+                    multiple
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    onchange="handleFiles(this.files)"
+                >
+
+            </label>
+
+
+            <div class="file-list" id="fileList"></div>
+
+
+            <div class="bottom-actions">
+
+                <button class="secondary-btn" onclick="goTo(4)">
+                    ← Back
+                </button>
+
+                <button class="primary-btn" onclick="processData()">
+                    Generate my summary →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROCESSING -->
+
+    <section class="screen" id="screenProcessing">
+
+        <div class="processing-card">
+
+            <div class="loader"></div>
+
+            <h2>Preparing your health summary</h2>
+
+            <p>
+                MediKiosk is organizing the information you've provided.
+            </p>
+
+
+            <div class="processing-steps">
+
+                <div class="process-step done">
+                    <span class="step-dot"></span>
+                    Conversation captured
+                </div>
+
+                <div class="process-step done">
+                    <span class="step-dot"></span>
+                    Symptoms organized
+                </div>
+
+                <div class="process-step done">
+                    <span class="step-dot"></span>
+                    Documents reviewed
+                </div>
+
+                <div class="process-step">
+                    <span class="step-dot"></span>
+                    Creating clinical summary
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="screen" id="screen6">
+
+        <div class="summary-layout">
+
+            <div class="summary-card">
+
+                <div class="patient-header">
+
+                    <div class="patient">
+
+                        <div class="avatar">👤</div>
+
+                        <div>
+                            <h3>Patient Summary</h3>
+                            <p>Prepared just now · AI assisted</p>
+                        </div>
+
+                    </div>
+
+                    <div class="ai-tag">
+                        ● READY FOR REVIEW
+                    </div>
+
+                </div>
+
+
+                <div class="summary-section">
+
+                    <h4>Chief concern</h4>
+
+                    <p>
+                        Patient reports feeling unwell with symptoms
+                        that began recently. Further clinical evaluation
+                        is recommended.
+                    </p>
+
+                </div>
+
+
+                <div class="summary-section">
+
+                    <h4>Reported symptoms</h4>
+
+                    <div class="chips">
+                        <span class="chip">Fatigue</span>
+                        <span class="chip">Headache</span>
+                        <span class="chip">Body discomfort</span>
+                        <span class="chip">Reduced energy</span>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-section">
+
+                    <h4>Patient history</h4>
+
+                    <p>
+                        Information collected during the guided
+                        conversation. The healthcare professional
+                        should verify all information before making
+                        clinical decisions.
+                    </p>
+
+                </div>
+
+
+                <div class="summary-section">
+
+                    <h4>Important note</h4>
+
+                    <div class="alert">
+                        ⚠ This summary is an AI-assisted intake document,
+                        not a diagnosis. The treating healthcare professional
+                        should review and validate the information.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <aside>
+
+                <div class="handoff">
+
+                    <h3>Ready for your doctor</h3>
+
+                    <p>
+                        Your information has been organized into a
+                        structured patient intake summary.
+                    </p>
+
+                    <button class="white-btn" onclick="finish()">
+                        Send to clinician →
+                    </button>
+
+                </div>
+
+                <div class="side-card" style="margin-top:20px;">
+
+                    <h3>Session details</h3>
+
+                    <div class="process-step done">
+                        <span class="step-dot"></span>
+                        Identity captured
+                    </div>
+
+                    <div class="process-step done">
+                        <span class="step-dot"></span>
+                        Consent recorded
+                    </div>
+
+                    <div class="process-step done">
+                        <span class="step-dot"></span>
+                        Symptoms collected
+                    </div>
+
+                    <div class="process-step done">
+                        <span class="step-dot"></span>
+                        Documents processed
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<footer class="footer">
+    MediKiosk · Smart Patient Intake · Designed for assisted healthcare environments
+</footer>
+
+
+<script src="script.js" > </script>
+
+</body>
+</html>
